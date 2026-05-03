@@ -1,0 +1,76 @@
+// generator memberitahu Prisma untuk menerjemahkan skema ini menjadi bahasa JavaScript
+generator client {
+  provider = "prisma-client-js"
+}
+
+// datasource mengatur koneksi database kita. Saat ini menggunakan SQLite.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// TABEL USER (Menyimpan data Karyawan, HSE, dan Peneliti)
+// ==========================================
+model User {
+  // id: Kunci utama (Primary Key) yang sifatnya unik, angka akan otomatis bertambah (autoincrement)
+  id             Int             @id @default(autoincrement())
+  nama           String          // Menyimpan nama pengguna berupa teks
+  departemen     String          // Menyimpan departemen (misal: "Produksi")
+  jabatan        String          // Menyimpan jabatan pengguna
+  totalPoints    Int             @default(0) // Poin kepatuhan (gamifikasi). Awal pendaftar nilainya 0.
+  
+  // Relasi: Satu User (Karyawan) bisa memiliki banyak Laporan dan Log Kepatuhan
+  reports        Report[]
+  complianceLogs ComplianceLog[]
+}
+
+// ==========================================
+// TABEL REPORT (Menyimpan riwayat pelaporan bahaya)
+// ==========================================
+model Report {
+  id              Int              @id @default(autoincrement())
+  
+  // userId adalah Kunci Asing (Foreign Key) yang merujuk pada id di Tabel User
+  // Ini berarti setiap Laporan HARUS tahu siapa "User" yang melaporkannya
+  userId          Int
+  user            User             @relation(fields: [userId], references: [id])
+  
+  kategoriBahaya  String           // Fisik, Kimia, dll
+  deskripsiTemuan String           // Teks deskripsi panjang dari form
+  fotoPath        String?          // Alamat foto. Tanda tanya (?) berarti boleh kosong (Opsional)
+  koordinatGPS    String?          // Titik koordinat lokasi GPS
+  
+  // status: Default-nya (Bawaan) adalah "Open" saat baru melapor
+  status          String           @default("Open") // Open, In-Progress, Resolved
+  
+  // createdAt: Otomatis mencatat waktu (tanggal & jam) saat baris ini dimasukkan ke database
+  createdAt       DateTime         @default(now())
+  
+  FeedbackSurvey  FeedbackSurvey[]
+}
+
+// ==========================================
+// TABEL COMPLIANCE LOG (Mencatat aktivitas kepatuhan harian)
+// ==========================================
+model ComplianceLog {
+  id              Int      @id @default(autoincrement())
+  userId          Int      // Merujuk ke Karyawan yang mengisi
+  user            User     @relation(fields: [userId], references: [id])
+  
+  tanggal         DateTime @default(now())
+  ppeStatus       Boolean  // Tipe Boolean (True/False). True jika APD lengkap, False jika tidak.
+  quizScore       Int      // Menyimpan nilai kuis
+  sopReadDuration Int      // Menyimpan durasi membaca prosedur (dalam detik/menit)
+}
+
+// ==========================================
+// TABEL FEEDBACK SURVEY (Survei kepuasan pelapor)
+// ==========================================
+model FeedbackSurvey {
+  id          Int    @id @default(autoincrement())
+  reportId    Int    // Merujuk ke Laporan mana yang sedang disurvei
+  report      Report @relation(fields: [reportId], references: [id])
+  
+  likertScore Int    // Skala likert kepuasan (Angka 1 sampai 5)
+}

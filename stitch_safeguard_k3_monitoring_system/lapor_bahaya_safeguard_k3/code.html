@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeGuard K3 - Hazard Reporting</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#572800",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#071e27",
+                        "on-primary-fixed": "#311300",
+                        "on-background": "#111d23",
+                        "surface-container": "#e3f0f8",
+                        "surface-tint": "#964900",
+                        "tertiary-container": "#8ba1ac",
+                        "outline-variant": "#dec1af",
+                        "on-tertiary-container": "#233841",
+                        "surface-container-highest": "#d7e4ec",
+                        "surface-container-high": "#ddeaf2",
+                        "on-surface": "#111d23",
+                        "primary-fixed": "#ffdcc6",
+                        "on-secondary-fixed": "#000767",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#e9f6fd",
+                        "tertiary": "#4c616c",
+                        "secondary": "#4c56af",
+                        "surface": "#f4faff",
+                        "background": "#f4faff",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#ffb786",
+                        "on-secondary-container": "#27308a",
+                        "inverse-on-surface": "#e6f3fb",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "secondary-container": "#959efd",
+                        "surface-dim": "#cfdce4",
+                        "surface-bright": "#f4faff",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb786",
+                        "surface-variant": "#d7e4ec",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#e0e0ff",
+                        "tertiary-fixed": "#cfe6f2",
+                        "on-surface-variant": "#574235",
+                        "on-tertiary-fixed-variant": "#354a53",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#723600",
+                        "outline": "#8b7263",
+                        "primary-container": "#f57c00",
+                        "inverse-surface": "#263238",
+                        "tertiary-fixed-dim": "#b4cad6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "primary": "#964900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar (Hidden on desktop, shown on mobile) -->
+<header class="flex justify-between items-center px-6 h-16 w-full bg-surface text-primary font-body-lg antialiased top-0 border-b border-outline-variant shadow-none z-50 md:hidden sticky">
+<div class="text-xl font-black text-on-surface tracking-tight uppercase">SafeGuard K3</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-variant transition-colors active:scale-95 duration-150 p-2 rounded-full text-on-surface-variant">notifications</span>
+<img alt="User profile photo" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" data-alt="A close-up portrait of a professional individual in a well-lit office setting. The lighting is soft and natural, emphasizing a modern and approachable look. The subject is wearing business casual attire, reflecting a reliable and authoritative demeanor. The overall aesthetic is clean, sharp, and consistent with a high-end corporate application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE3PU2xOK1Ch5mpfdbCtEfFuHZOexxC6PTKVg0PECk-RYADCkS6AUVomLJxU_jVATilolQmt4G0qE2X0GpT9Z0tKEDnb9Ctr-hkkWg0-6sa25XedlhUBXyUx7ZrlQRLQznS8rR7BLdKVEzrPTwWbo5PiyoWyQ3g7bddhuSpinmvorJDlTTOKsHewEToV5dvX8ZXf9l-a_PadZSNkVT05oNz797IgrkMUecsLGfGC457o5GDWjHQ5Dlj8qMUsHi5lUbjgCS14nTG_gY"/>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar (Hidden on mobile, shown on desktop) -->
+<nav class="hidden lg:flex flex-col h-full py-6 fixed left-0 top-0 w-[280px] border-r border-outline-variant bg-surface-container-lowest text-primary font-body-md font-medium shadow-none z-40 transition-all duration-200">
+<div class="px-6 mb-8 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<img alt="SafeGuard Logo" class="w-8 h-8 rounded-DEFAULT" data-alt="A stylized geometric logo symbolizing safety and precision. The logo features sharp, interlocking shapes in a deep navy and vibrant orange color scheme. It is set against a clean, off-white background, embodying a modern industrial aesthetic. The design feels robust, dependable, and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCdwAqEBxwplaxnmm-gbomC5WQsIgSX1JqevHPWZQTZnsh7PzU029ssEmXr93lDNk5jq6dNVFRuNhco1wUvLmNGMPu8FAjOkVIe9xW5ZEuZmMjVLv9g7l7s1TS60n1Lr6cmXAiq85a_J0BfGjxJJ-bMiDMY_vws0lVdCEtU5ClpZfUrn_BzKwV2E28qPjJpx9VKdosd8MgS56B7NxyhIttQigMKrw33Ye7sGeVdoUg8mUK-g9wEmNbRz_yI5_VbOM9cJjaBCcvp5qB"/>
+<span class="text-lg font-bold text-on-surface">SafeGuard K3</span>
+</div>
+<span class="text-xs text-on-surface-variant ml-11">Precision OSH Management</span>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-lg flex justify-center items-center gap-2 hover:bg-on-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    New Safety Report
+                </button>
+</div>
+<div class="flex-1 overflow-y-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-fixed text-on-primary-container border-r-4 border-primary font-bold" href="#">
+<span class="material-symbols-outlined filled">report_problem</span>
+                    Safety Reports
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+                    Verifications
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                    Compliance
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+<div class="px-4 mt-auto border-t border-outline-variant pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+                    Documentation
+                </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-[280px] p-4 md:p-8 lg:p-12 overflow-y-auto pb-32 lg:pb-12 bg-background">
+<div class="max-w-4xl mx-auto">
+<!-- Header -->
+<div class="mb-8">
+<h1 class="font-headline-xl text-on-surface mb-2">Hazard Reporting Form</h1>
+<p class="font-body-lg text-on-surface-variant">Document and submit field hazards for immediate review.</p>
+</div>
+<!-- Form Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 md:p-8">
+<form class="space-y-10">
+<!-- Section 1: Classification -->
+<section>
+<h2 class="font-headline-md text-on-surface mb-4 border-b border-surface-variant pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">category</span>
+                                Classification
+                            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-lg text-on-surface-variant mb-2">Reporting Type</label>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="flex-1 py-2 text-center rounded-DEFAULT font-label-md bg-surface-container-lowest text-primary border border-outline-variant shadow-sm focus:outline-none focus:ring-2 focus:ring-secondary" type="button">Unsafe Condition</button>
+<button class="flex-1 py-2 text-center rounded-DEFAULT font-label-md text-on-surface-variant hover:bg-surface-container-highest focus:outline-none focus:ring-2 focus:ring-secondary" type="button">Unsafe Action</button>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-on-surface-variant mb-2" for="hazard-category">Hazard Category</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-DEFAULT px-4 py-2 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary font-body-md h-[44px]" id="hazard-category">
+<option disabled="" selected="" value="">Select category...</option>
+<option value="physical">Physical Hazard</option>
+<option value="chemical">Chemical Hazard</option>
+<option value="ergonomic">Ergonomic Hazard</option>
+<option value="biological">Biological Hazard</option>
+<option value="electrical">Electrical Hazard</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section 2: Details -->
+<section>
+<h2 class="font-headline-md text-on-surface mb-4 border-b border-surface-variant pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                                Details
+                            </h2>
+<div>
+<label class="block font-label-lg text-on-surface-variant mb-2" for="hazard-description">Description (Temuan Bahaya)</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface rounded-DEFAULT px-4 py-3 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary font-body-md resize-y" id="hazard-description" placeholder="Describe the hazard in detail..." rows="4"></textarea>
+<p class="text-sm text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">info</span>
+                                    Provide specific details about the location, involved equipment, and potential risks.
+                                </p>
+</div>
+</section>
+<!-- Section 3: Evidence & Location -->
+<section>
+<h2 class="font-headline-md text-on-surface mb-4 border-b border-surface-variant pb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">add_a_photo</span>
+                                Evidence &amp; Location
+                            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Photo Upload -->
+<div>
+<label class="block font-label-lg text-on-surface-variant mb-2">Photographic Evidence</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl bg-surface-container p-6 flex flex-col items-center justify-center text-center hover:bg-surface-container-highest transition-colors cursor-pointer min-h-[200px]">
+<span class="material-symbols-outlined text-4xl text-primary mb-2">upload_file</span>
+<span class="font-label-lg text-on-surface mb-1">Tap to Upload Media</span>
+<span class="font-body-md text-on-surface-variant text-sm">JPG, PNG, MP4 up to 50MB</span>
+</div>
+</div>
+<!-- Location -->
+<div class="flex flex-col">
+<label class="block font-label-lg text-on-surface-variant mb-2">Geolocation Info</label>
+<div class="border border-outline-variant rounded-xl overflow-hidden flex-1 relative bg-surface-container">
+<!-- Simulated Map Image -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A stylized, top-down satellite view map emphasizing a specific industrial location. The map uses a muted, high-contrast color palette with shades of grey, navy, and subtle highlights to indicate terrain and structures. A prominent red marker pinpoints a specific coordinate, representing a hazard location. The overall aesthetic aligns with a modern, technical data dashboard." data-location="Jakarta, Indonesia" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFKAafKUfW3U-KMFAIEJgVJ9Wo84YUJ_Fb85s6-fUyXv8ztKJnG3lPUhlROlq-fGgAMRd7zQssv_mEvk779UavsOhKXk_waLq-Rtm3ZzLnrn4Goxrdnt_TPu0KlyO1xQac4wpj8J_Xds5GpGZ0Eac2JTCAZd024cRYpYa9vwg7QGw1iROFg3MDOqvxnfbexpSTqLmKJPbgYHaHZJNTTIc4y5PT6cN6y2OIden7-Y6HmIUWXB2jBODYZT5AptQyVc2Ru-z53VAFolWh'); opacity: 0.7;"></div>
+<div class="absolute bottom-0 left-0 right-0 bg-surface-container-lowest/90 backdrop-blur-sm p-3 border-t border-outline-variant flex items-start gap-2">
+<span class="material-symbols-outlined text-error mt-0.5">location_on</span>
+<div>
+<div class="font-label-lg text-on-surface">Auto-detected Location</div>
+<div class="font-body-md text-on-surface-variant text-sm">Lat: -6.2088, Long: 106.8456</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="pt-6 border-t border-surface-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="text-sm text-on-surface-variant flex items-center gap-2 bg-surface-container px-4 py-2 rounded-DEFAULT border border-outline-variant">
+<span class="material-symbols-outlined text-primary">stars</span>
+<span>Points awarded upon verification.</span>
+</div>
+<div class="flex gap-4 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-3 border border-secondary text-secondary rounded-DEFAULT font-label-lg hover:bg-secondary-fixed-dim transition-colors h-[44px]" type="button">Cancel</button>
+<button class="flex-1 sm:flex-none px-6 py-3 bg-primary text-on-primary rounded-DEFAULT font-label-lg hover:bg-on-primary-container transition-colors shadow-sm h-[44px]" type="submit">Submit Report</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Hidden on desktop, shown on mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe lg:hidden bg-surface-container-lowest border-t border-outline-variant h-16 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] text-primary font-label-sm uppercase tracking-wider font-bold">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-100 px-4 py-1" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+            Feed
+        </a>
+<a class="flex flex-col items-center justify-center text-on-primary-container bg-primary-fixed rounded-sm px-4 py-1 active:scale-90 duration-100" href="#">
+<span class="material-symbols-outlined filled mb-1">add_alert</span>
+            Report
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-100 px-4 py-1" href="#">
+<span class="material-symbols-outlined mb-1">check_circle</span>
+            Verify
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-100 px-4 py-1" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            Profile
+        </a>
+</nav>
+</body></html>
